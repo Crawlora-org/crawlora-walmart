@@ -1,0 +1,43 @@
+{
+  "name": "crawlora/walmart",
+  "description": "PHP client for Crawlora's hosted Walmart API. Access product search, product details, and customer reviews.",
+  "keywords": [
+    "crawlora",
+    "api-client",
+    "sdk",
+    "web-scraping",
+    "scraping-api",
+    "walmart",
+    "walmart-api",
+    "walmart-scraper",
+    "walmart-data",
+    "walmart-product-search",
+    "walmart-product-details",
+    "walmart-customer-reviews"
+  ],
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.1",
+    "ext-curl": "*",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "Crawlora\\Walmart\\": "php/src/Crawlora/Walmart/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Crawlora\\Walmart\\Tests\\": "php/tests/"
+    }
+  },
+  "scripts": {
+    "test": "php php/tests/client_test.php"
+  },
+  "homepage": "https://crawlora.net/?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=walmart-php-homepage",
+  "support": {
+    "source": "https://github.com/Crawlora-org/crawlora-walmart",
+    "docs": "https://github.com/Crawlora-org/crawlora-walmart/blob/main/php/README.md"
+  }
+}

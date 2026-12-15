@@ -1,0 +1,655 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "walmart.Product": {
+      "properties": {
+        "attributes": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "availability": {
+          "example": "IN_STOCK",
+          "type": "string"
+        },
+        "brand": {
+          "example": "Apple",
+          "type": "string"
+        },
+        "canonical_url": {
+          "example": "https://www.walmart.com/ip/5689919121",
+          "type": "string"
+        },
+        "category": {
+          "example": "Electronics",
+          "type": "string"
+        },
+        "currency": {
+          "example": "USD",
+          "type": "string"
+        },
+        "description": {
+          "example": "Wireless earbuds with active noise cancellation.",
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every key of the upstream product node this summary does not\nmodel completely (the whole priceInfo, imageInfo, sellerInfo and\nfulfillment objects, badges, variants, ...).",
+          "type": "object"
+        },
+        "highlights": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "image": {
+          "example": "https://i5.walmartimages.com/seo/example.jpeg",
+          "type": "string"
+        },
+        "images": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "is_sponsored": {
+          "example": false,
+          "type": "boolean"
+        },
+        "item_id": {
+          "example": "5689919121",
+          "type": "string"
+        },
+        "price": {
+          "example": 169,
+          "type": "number"
+        },
+        "price_text": {
+          "example": "$169.00",
+          "type": "string"
+        },
+        "product_id": {
+          "example": "5689919121",
+          "type": "string"
+        },
+        "rating": {
+          "example": 4.6,
+          "type": "number"
+        },
+        "review_count": {
+          "example": 17823,
+          "type": "integer"
+        },
+        "seller_name": {
+          "example": "Walmart.com",
+          "type": "string"
+        },
+        "title": {
+          "example": "Apple AirPods Pro 2",
+          "type": "string"
+        },
+        "variants": {
+          "items": {
+            "$ref": "#/definitions/walmart.ProductSummary"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "walmart.ProductSummary": {
+      "properties": {
+        "availability": {
+          "example": "IN_STOCK",
+          "type": "string"
+        },
+        "brand": {
+          "example": "Apple",
+          "type": "string"
+        },
+        "canonical_url": {
+          "example": "https://www.walmart.com/ip/5689919121",
+          "type": "string"
+        },
+        "currency": {
+          "example": "USD",
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every key of the upstream product node this summary does not\nmodel completely (the whole priceInfo, imageInfo, sellerInfo and\nfulfillment objects, badges, variants, ...).",
+          "type": "object"
+        },
+        "image": {
+          "example": "https://i5.walmartimages.com/seo/example.jpeg",
+          "type": "string"
+        },
+        "images": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "is_sponsored": {
+          "example": false,
+          "type": "boolean"
+        },
+        "item_id": {
+          "example": "5689919121",
+          "type": "string"
+        },
+        "price": {
+          "example": 169,
+          "type": "number"
+        },
+        "price_text": {
+          "example": "$169.00",
+          "type": "string"
+        },
+        "product_id": {
+          "example": "5689919121",
+          "type": "string"
+        },
+        "rating": {
+          "example": 4.6,
+          "type": "number"
+        },
+        "review_count": {
+          "example": 17823,
+          "type": "integer"
+        },
+        "seller_name": {
+          "example": "Walmart.com",
+          "type": "string"
+        },
+        "title": {
+          "example": "Apple AirPods Pro 2",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "walmart.RatingBreakdown": {
+      "properties": {
+        "five_star": {
+          "description": "Number of 5-star ratings on the product.",
+          "example": 1698,
+          "type": "integer"
+        },
+        "four_star": {
+          "description": "Number of 4-star ratings on the product.",
+          "example": 273,
+          "type": "integer"
+        },
+        "one_star": {
+          "description": "Number of 1-star ratings on the product.",
+          "example": 215,
+          "type": "integer"
+        },
+        "three_star": {
+          "description": "Number of 3-star ratings on the product.",
+          "example": 150,
+          "type": "integer"
+        },
+        "two_star": {
+          "description": "Number of 2-star ratings on the product.",
+          "example": 116,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "walmart.Review": {
+      "properties": {
+        "author": {
+          "description": "Nickname of the reviewer.",
+          "example": "MusicFan",
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream key of this review the typed fields do not model\n(media, badges, seller responses, ...).",
+          "type": "object"
+        },
+        "negative_feedback": {
+          "description": "Number of shoppers who voted the review not helpful.",
+          "example": 1,
+          "type": "integer"
+        },
+        "positive_feedback": {
+          "description": "Number of shoppers who voted the review helpful.",
+          "example": 12,
+          "type": "integer"
+        },
+        "rating": {
+          "description": "Star rating the reviewer gave, out of 5.",
+          "example": 5,
+          "type": "number"
+        },
+        "review_id": {
+          "description": "Walmart review id.",
+          "example": "406499690",
+          "type": "string"
+        },
+        "submission_date": {
+          "description": "Date the review was submitted, as Walmart shows it, for example `11/30/2025`.",
+          "example": "11/30/2025",
+          "type": "string"
+        },
+        "text": {
+          "description": "Body text of the review.",
+          "type": "string"
+        },
+        "title": {
+          "description": "Headline the reviewer gave the review.",
+          "example": "Great sound",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "walmart.ReviewsResponse": {
+      "properties": {
+        "average_rating": {
+          "description": "Average star rating of the product, out of 5.",
+          "example": 4.3,
+          "type": "number"
+        },
+        "extras": {
+          "description": "Extras carries the keys of the upstream reviews node this response does not model\n(the full review histogram, filters, review media, ...).",
+          "type": "object"
+        },
+        "item_id": {
+          "description": "Walmart item id the reviews belong to.",
+          "example": "5689919121",
+          "type": "string"
+        },
+        "rating_counts": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/walmart.RatingBreakdown"
+            }
+          ],
+          "description": "Number of ratings the product received at each star level."
+        },
+        "recommended_percent": {
+          "description": "Percentage of reviewers who recommend the product.",
+          "example": 87,
+          "type": "number"
+        },
+        "reviews": {
+          "description": "Sample of recent customer reviews shown on the product page.",
+          "items": {
+            "$ref": "#/definitions/walmart.Review"
+          },
+          "type": "array"
+        },
+        "reviews_with_text_count": {
+          "description": "Number of reviews that include written text.",
+          "example": 1345,
+          "type": "integer"
+        },
+        "top_negative_review": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/walmart.Review"
+            }
+          ],
+          "description": "Most helpful critical review Walmart highlights. Omitted when there is none."
+        },
+        "top_positive_review": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/walmart.Review"
+            }
+          ],
+          "description": "Most helpful positive review Walmart highlights. Omitted when there is none."
+        },
+        "total_review_count": {
+          "description": "Total number of reviews on the product.",
+          "example": 2452,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "walmart.SearchResponse": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries the upstream payload keys this response does not model (facets,\nsort options, pagination, page metadata, ...). The result cards are returned\nas items, each with its own extras.",
+          "type": "object"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/walmart.ProductSummary"
+          },
+          "type": "array"
+        },
+        "page": {
+          "example": 1,
+          "type": "integer"
+        },
+        "query": {
+          "example": "lego",
+          "type": "string"
+        },
+        "total_results": {
+          "example": 1200,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "walmart.productResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/walmart.Product"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "walmart.reviewsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/walmart.ReviewsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "walmart.searchResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/walmart.SearchResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/walmart/product/{item_id}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a Walmart product: price, availability, brand, images, rating, seller, description, highlights, specifications, and variants.",
+        "operationId": "walmart-product",
+        "parameters": [
+          {
+            "description": "Walmart item id (the numeric id in a /ip/{id} URL)",
+            "in": "path",
+            "name": "item_id",
+            "required": true,
+            "type": "string",
+            "x-example": "5689919121"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/walmart.productResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Walmart product",
+        "tags": [
+          "walmart"
+        ]
+      }
+    },
+    "/walmart/product/{item_id}/reviews": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the reviews snapshot embedded in a Walmart product page: average rating, total review count, the per-star rating breakdown, the recommended percentage, the top positive and top negative review, and a sample of recent reviews. This is a single on-page snapshot, not a full paginated feed. A product that exists but has no reviews returns zero counts and an empty reviews list.",
+        "operationId": "walmart-product-reviews",
+        "parameters": [
+          {
+            "description": "Walmart item id (the numeric id in a /ip/{id} URL)",
+            "in": "path",
+            "name": "item_id",
+            "required": true,
+            "type": "string",
+            "x-example": "5689919121"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/walmart.reviewsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Walmart product reviews",
+        "tags": [
+          "walmart"
+        ]
+      }
+    },
+    "/walmart/search": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns Walmart search results: item id, title, brand, price, image, availability, seller, and rating per product.",
+        "operationId": "walmart-search",
+        "parameters": [
+          {
+            "description": "Search query",
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "type": "string",
+            "x-example": "wireless earbuds"
+          },
+          {
+            "description": "1-based page number (default 1)",
+            "in": "query",
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "description": "Sort order",
+            "enum": [
+              "best_match",
+              "price_low",
+              "price_high",
+              "best_seller",
+              "new_arrivals",
+              "rating_high"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/walmart.searchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search Walmart products",
+        "tags": [
+          "walmart"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "walmart"
+    }
+  ]
+}
