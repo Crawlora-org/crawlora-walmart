@@ -1,0 +1,140 @@
+{
+  "platform": "walmart",
+  "operationCount": 3,
+  "operationIds": [
+    "walmart-product",
+    "walmart-product-reviews",
+    "walmart-search"
+  ],
+  "methods": {
+    "product": "walmart-product",
+    "product_reviews": "walmart-product-reviews",
+    "search": "walmart-search"
+  },
+  "operations": {
+    "walmart-product": {
+      "id": "walmart-product",
+      "method": "GET",
+      "path": "/walmart/product/{item_id}",
+      "pathParams": [
+        "item_id"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Walmart item id (the numeric id in a /ip/{id} URL)",
+          "in": "path",
+          "name": "item_id",
+          "required": true,
+          "type": "string",
+          "x-example": "5689919121"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "walmart-product-reviews": {
+      "id": "walmart-product-reviews",
+      "method": "GET",
+      "path": "/walmart/product/{item_id}/reviews",
+      "pathParams": [
+        "item_id"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Walmart item id (the numeric id in a /ip/{id} URL)",
+          "in": "path",
+          "name": "item_id",
+          "required": true,
+          "type": "string",
+          "x-example": "5689919121"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "walmart-search": {
+      "id": "walmart-search",
+      "method": "GET",
+      "path": "/walmart/search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "best_match",
+            "price_low",
+            "price_high",
+            "best_seller",
+            "new_arrivals",
+            "rating_high"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Search query",
+          "in": "query",
+          "name": "q",
+          "required": true,
+          "type": "string",
+          "x-example": "wireless earbuds"
+        },
+        {
+          "description": "1-based page number (default 1)",
+          "in": "query",
+          "name": "page",
+          "type": "integer"
+        },
+        {
+          "description": "Sort order",
+          "enum": [
+            "best_match",
+            "price_low",
+            "price_high",
+            "best_seller",
+            "new_arrivals",
+            "rating_high"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}
